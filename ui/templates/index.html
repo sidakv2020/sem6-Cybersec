@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Container Vulnerability Demo</title>
+    <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Container Vulnerability Scanner</h1>
+        <form method="POST" class="scan-form">
+<label for="image">Docker image</label>
+<select id="image" name="image" required>
+  <option value="" disabled selected>Select an image</option>
+  <option value="nginx:alpine">nginx:alpine (patched)</option>
+  <option value="nginx:1.14">nginx:1.14 (vulnerable)</option>
+  <option value="python:3.9-slim">python:3.9-slim</option>
+</select>
+
+            <label for="threshold">Threshold</label>
+            <select id="threshold" name="threshold">
+                <option value="CRITICAL" {% if threshold == 'CRITICAL' %}selected{% endif %}>CRITICAL</option>
+                <option value="HIGH" {% if threshold == 'HIGH' %}selected{% endif %}>HIGH</option>
+                <option value="NONE" {% if threshold == 'NONE' %}selected{% endif %}>NONE</option>
+            </select>
+
+            <button type="submit">Run Scan</button>
+        </form>
+
+        {% if output %}
+        <div class="output">
+            <h2>🖥️ Scan Output</h2>
+            <details>
+                <summary>View full scan output</summary>
+                <pre style="white-space: pre-wrap; word-break: break-word;">{{ output }}</pre>
+            </details>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

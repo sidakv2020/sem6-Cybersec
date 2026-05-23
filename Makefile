@@ -1,4 +1,4 @@
-.PHONY: demo-vulnerable demo-patched demo-high setup
+.PHONY: demo-vulnerable demo-patched demo-high setup interactive-demo run-demo ui start-demo serve
 
 setup:
 	pip install -r requirements.txt
@@ -23,3 +23,22 @@ demo-high:
 	@echo "This will block if there are any HIGH or CRITICAL vulnerabilities."
 	-./scanner.py nginx:alpine --threshold HIGH
 
+
+# Interactive demo target (prompts for image and threshold)
+interactive-demo:
+	@read -p "Enter Docker image (e.g. nginx:alpine): " IMG; \
+	read -p "Threshold (CRITICAL/HIGH): " THRESH; \
+	./scanner.py $$IMG --threshold $$THRESH
+
+# Menu script demo target
+run-demo:
+	@./run_demo.sh
+
+# UI server target (requires Flask)
+ui:
+ui:
+	@python3 ui/app.py  # Use PORT env var to change port, e.g., PORT=8000 make ui
+
+# Alternative UI target on port 8000
+ui-alt:
+	@PORT=8000 make ui
