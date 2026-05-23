@@ -16,13 +16,20 @@ This tool solves the problem of unverified and potentially vulnerable base conta
 To execute the tool against a Docker image, simply run the Python script passing the image name as an argument. Make sure the script is executable.
 
 ```bash
-# Example: Scan the vulnerable nginx image
+# Example: Scan the vulnerable nginx image (blocks on CRITICAL by default)
 ./scanner.py nginx:1.14
+
+# Example: Run with a custom threshold (blocks on HIGH or CRITICAL)
+./scanner.py nginx:alpine --threshold HIGH
 
 # Alternatively, using the provided Makefile for the demo
 make demo-vulnerable
 make demo-patched
+make demo-high
 ```
+
+### Enterprise Logging & Artifacts
+When run, the scanner automatically outputs structured JSON logs and saves the raw SBOM and Vulnerability Reports to the `logs/` directory for post-mortem analysis. It also emits **Common Event Format (CEF)** strings to standard output, making it instantly compatible with enterprise SIEM solutions (like Splunk, ArcSight).
 
 ## What dependencies does it have?
 - **Syft**: A CLI tool for generating an SBOM from container images and filesystems.
@@ -32,6 +39,5 @@ make demo-patched
 - **Docker**: The Docker daemon must be running locally to pull and analyze the images.
 
 ## What are known limitations or gaps?
-- **Hardcoded Severity Logic**: The threshold for failing the CI pipeline is strictly set to block only on "CRITICAL" vulnerabilities. Operators cannot easily tune this threshold via command line arguments currently.
 - **Local Tooling Dependency**: The script expects `syft` and `grype` to be installed and available in the system's `$PATH`. In a true CI environment, these would ideally be packaged as a single containerized tool to avoid host dependencies.
 - **Vulnerability Context**: The risk score is purely based on severity. It does not determine if the vulnerability is actually exploitable in the context of our specific deployment (e.g., whether the vulnerable code path is ever reached).

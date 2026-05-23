@@ -1,4 +1,4 @@
-.PHONY: demo-vulnerable demo-patched setup
+.PHONY: demo-vulnerable demo-patched demo-high setup
 
 setup:
 	pip install -r requirements.txt
@@ -6,13 +6,20 @@ setup:
 	@which syft || echo "WARNING: syft not found. Please install syft."
 	@which grype || echo "WARNING: grype not found. Please install grype."
 	chmod +x scanner.py
+	mkdir -p logs
 
 demo-vulnerable:
 	@echo "=== DEMO: Scanning Vulnerable Image (nginx:1.14) ==="
-	@echo "This should detect CRITICAL vulnerabilities and block the pipeline."
+	@echo "This will use the default threshold (CRITICAL) and block the pipeline."
 	-./scanner.py nginx:1.14
 
 demo-patched:
 	@echo "=== DEMO: Scanning Patched Image (nginx:alpine) ==="
-	@echo "This should detect no CRITICAL vulnerabilities and pass."
+	@echo "This should pass the default threshold (CRITICAL)."
 	./scanner.py nginx:alpine
+
+demo-high:
+	@echo "=== DEMO: Scanning Patched Image with HIGH threshold ==="
+	@echo "This will block if there are any HIGH or CRITICAL vulnerabilities."
+	-./scanner.py nginx:alpine --threshold HIGH
+
