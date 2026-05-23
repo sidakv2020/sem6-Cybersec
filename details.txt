@@ -1,0 +1,16 @@
+Topic: Container Image Vulnerability Scanner with SBOM Generation,
+
+Architecture: Cloud-Native
+
+MITRE ATT&CK T1195.001: Supply Chain Compromise Software Dependencies
+
+Problem: Your engineering team pulls base images from Docker Hub without any vulnerability scanning in the CI pipeline. Build a container security scanner that: pulls a Docker image, generates a Software Bill of Materials (SBOM), scans all OS packages and language dependencies against the CVE database, assigns a risk score, and blocks the CI pipeline if Critical CVEs are found
+
+Deliverable: A CLI tool that takes a Docker image name, runs a full SBOM analysis, produces a CVE report sorted by severity, and exits with a non-zero code (blocking CI) when Critical vulnerabilities are present. Include a demo of a vulnerable image (nginx:1.14) vs a patched image.
+
+Team roles: 1) SBOM generation + CVE matching
+            2) Risk scoring + CI gate logic
+            3) Report output (JSON + terminal)
+            4)  Demo pipeline setup (GitHub Actions or Makefile)
+
+Tech Stack: Syft (SBOM generation), Grype (vulnerability scanner), Python for orchestration + reporting, Docker SDK for Python, NIST NVD API or OSV database
